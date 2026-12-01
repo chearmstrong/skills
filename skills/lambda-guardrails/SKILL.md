@@ -52,6 +52,8 @@ Before changing Lambda behaviour, identify:
    | IAM, secrets, environment variables, or VPC change | Security, IAM, Environment, And VPC; Observability; Tests |
    | Lambda code review or diff review | All checklist sections |
 
+   For a function timeout change, also read Event Source Mappings when the function has SQS sources.
+
 2. Locate the invocation model:
    - Direct synchronous invocation, asynchronous invocation, event source mapping, Function URL, API Gateway, EventBridge, Step Functions, or another trigger
    - Event source type, batch size, ordering expectations, retry policy, and failure destination

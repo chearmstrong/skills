@@ -35,7 +35,7 @@ Use for:
 - Core components: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html
 - Secondary indexes: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html
 - Global secondary indexes: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html
-- Index projections: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.Projections.html
+- Index projections: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html#GSI.Projections
 
 Use for:
 
