@@ -169,7 +169,9 @@ Update the ledger at each checkpoint. In final responses, summarise the ledger i
 
 ## Relationship to Superpowers
 
-If `subagent-driven-development` or a similar supporting skill also applies, this skill still owns the workflow when the user requested gates, approval checkpoints, commit permission, or execution-mode control.
+If [subagent-driven-development](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md) or a similar supporting skill also applies, this skill still owns the workflow when the user requested gates, approval checkpoints, commit permission, or execution-mode control.
+
+Prefer installed supporting guidance. If it is not installed and web access is available, optionally consult its published guidance linked above and relevant references. If neither source is accessible, use this skill’s bundled implementation and review workflow, and state the limitation.
 
 Borrow the implementer, spec-review, and code-quality review pattern, but keep this skill's gate behaviour:
 

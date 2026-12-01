@@ -37,11 +37,11 @@ Prefer each locally available skill, including applicable user-level and reposit
 
 | Skill | Repository fallback | Skill directory on `main` |
 | --- | --- | --- |
-| `ponytail-review` | https://github.com/DietrichGebert/ponytail | `skills/ponytail-review` |
-| `improve-codebase-architecture` | https://github.com/mattpocock/skills | `skills/engineering/improve-codebase-architecture` |
-| `codebase-design` | https://github.com/mattpocock/skills | `skills/engineering/codebase-design` |
-| `improve-codebase-maintainability` | https://github.com/chearmstrong/skills | `skills/improve-codebase-maintainability` |
-| `architecture-compliance-check` | https://github.com/chearmstrong/skills | `skills/architecture-compliance-check` |
+| [ponytail-review](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-review/SKILL.md) | https://github.com/DietrichGebert/ponytail | `skills/ponytail-review` |
+| [improve-codebase-architecture](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md) | https://github.com/mattpocock/skills | `skills/engineering/improve-codebase-architecture` |
+| [codebase-design](https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md) | https://github.com/mattpocock/skills | `skills/engineering/codebase-design` |
+| [improve-codebase-maintainability](https://github.com/chearmstrong/skills/blob/main/skills/improve-codebase-maintainability/SKILL.md) | https://github.com/chearmstrong/skills | `skills/improve-codebase-maintainability` |
+| [architecture-compliance-check](https://github.com/chearmstrong/skills/blob/main/skills/architecture-compliance-check/SKILL.md) | https://github.com/chearmstrong/skills | `skills/architecture-compliance-check` |
 
 Read the selected `SKILL.md`. For a remote fallback, resolve `main` to a commit and read content at that revision. Read relevant supporting references relative to the selected skill directory and from the same source revision. Record paths and a content digest for local guidance; a local copy may contain uncommitted changes, so a repository commit alone is insufficient. If revision resolution is unavailable, record the retrieved content digest and the limitation.
 

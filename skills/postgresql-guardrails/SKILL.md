@@ -82,6 +82,9 @@ for terse output or deeper teaching.
 ## Supporting Skills
 
 Supabase's optional
-[`supabase-postgres-best-practices`](https://github.com/supabase/agent-skills/tree/main/skills/supabase-postgres-best-practices)
-can supplement a specific topic when installed. Apply the same source and
-workload checks to its recommendations; this skill works independently of it.
+[`supabase-postgres-best-practices`](https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/SKILL.md)
+can supplement a specific topic when installed. If it is not installed and web
+access is available, optionally consult its published guidance and relevant
+references. If neither source is accessible, continue with this skill and its
+bundled references, and state the limitation. Apply the same source and workload
+checks to its recommendations; this skill works independently of it.

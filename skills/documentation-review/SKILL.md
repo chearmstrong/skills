@@ -120,9 +120,11 @@ For each material issue, report:
 
 **Works with:**
 
-- `architecture-compliance-check` - Verify architecture viability, boundaries, and implementation evidence
-- `verification-before-completion` - Verify docs before claiming done
-- `systematic-debugging` - Document fixes accurately
+- [architecture-compliance-check](https://github.com/chearmstrong/skills/blob/main/skills/architecture-compliance-check/SKILL.md) - Verify architecture viability, boundaries, and implementation evidence
+- [verification-before-completion](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md) - Verify docs before claiming done
+- [systematic-debugging](https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md) - Document fixes accurately
+
+Prefer installed companion guidance. If a companion is not installed and web access is available, optionally consult its published guidance linked above and relevant references. If neither source is accessible, continue with this skill’s evidence checks, state the limitation, and report any behaviour or fixes that could not be verified.
 
 ## The Bottom Line
 
