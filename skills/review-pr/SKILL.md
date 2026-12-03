@@ -95,12 +95,13 @@ Never:
 Return Markdown only:
 
 - **PR SUMMARY** — always start with a concise, plain-English explanation of what the PR does, including when there are no findings. Cover the problem or purpose, the main behaviour changes (before and after where useful), and how the key parts fit together. Scale the detail to the change; avoid a file-by-file inventory. Ground the explanation in the diff and relevant code, distinguish the author's stated intent from verified behaviour, and say when the purpose is unclear.
-- **REVIEW ASSESSMENT** — a short overall assessment, including what was checked and any verification or coverage limits. Keep review findings here and in the sections below so the PR summary remains focused on understanding the change.
+- **REVIEW ASSESSMENT** — a short overall assessment of readiness to merge, deploy or enable under the agreed delivery plan, including what was checked and any verification or coverage limits. Keep review findings here and in the sections below so the PR summary remains focused on understanding the change.
 - **DRAFT PR COMMENTS (maximum 5)** — ordered by severity and framed as questions without weakening known evidence. Each contains:
   - **File:** `path/to/file.ext:line`
   - **Question:** the requested clarification or change
   - **Context:** the reachable failing path and supporting evidence
   - **Impact:** the material consequence
+  - **Readiness:** which of merge, deployment or enablement the finding blocks, or why it is a non-blocking follow-up. Give a brief reason grounded in the agreed delivery plan; state when missing evidence prevents a decision.
   - **Suggestion:** optional smallest safe change
 - **RISKS (maximum 3)** — important uncertainties or cross-cutting concerns that do not meet the comment gate.
 - **NICE TO HAVE** — optional, explicitly non-blocking follow-up improvements.
@@ -117,6 +118,8 @@ If there are no actionable comments, say so clearly rather than filling the outp
 **Context:** This queue can redeliver a message, while the changed handler generates a new ID and performs an unconditional create on every attempt.
 
 **Impact:** A retry can create duplicate runs and trigger the downstream work twice.
+
+**Readiness:** Blocks merge: the changed handler is active on deployment, so ordinary redelivery can create duplicates.
 
 **Suggestion:** Could the event ID become the record key with a conditional create, or can we point to an upstream deduplication guarantee?
 ```
