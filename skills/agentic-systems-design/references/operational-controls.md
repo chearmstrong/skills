@@ -20,6 +20,13 @@ provide the operational framing.
 - Bind actor, tenant, and authorisation in trusted server-side context; do not
   trust model-provided identifiers as authority.
 - Use narrow tool schemas and validate tool inputs and outputs at the boundary.
+- Treat retrieved documents, repository content, tool output, and messages
+  from other agents as untrusted task data. Keep instructions in that content
+  from granting authority; enforce permissions outside the model and test
+  attempts to redirect actions or extract secrets.
+- For code execution, define filesystem, network, credential, and resource
+  limits in the execution environment. A separate checkout or role prompt is
+  not a security boundary.
 - Keep secrets out of prompts, memory, generic tool arguments, and telemetry.
 
 [AWS tool-based agents](https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-patterns/tool-based-agents-for-calling-functions.html)
@@ -34,6 +41,9 @@ are useful starting points.
   store.
 - Treat shared mutable memory between workers as a coordination and integrity
   risk until its ownership and consistency model are explicit.
+- Give workflow transitions an owner and explicit preconditions. On resume,
+  reconcile recorded progress with artefacts and external effects before
+  repeating work or declaring completion.
 
 See [AWS memory-augmented agents](https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-patterns/memory-augmented-agents.html).
 
@@ -41,8 +51,14 @@ See [AWS memory-augmented agents](https://docs.aws.amazon.com/prescriptive-guida
 
 - Set iteration, time, concurrency, and spend limits before running an
   autonomous loop.
-- Validate preconditions deterministically and require explicit approval for
-  consequential writes.
+- Validate preconditions deterministically and enforce the approved action
+  policy outside the model. State which consequential writes have standing
+  authorisation and which need explicit approval for this action; unspecified
+  authority remains an evidence gap, not permission.
+- Bind each per-action approval to the actor, action, target, and exact
+  artefact or parameters. Recheck these at execution; material changes
+  invalidate that approval. Recheck standing authority against its permitted
+  scope for every action.
 - Define idempotency, retry classification, a stopping condition, and a human
   handoff or rollback path for external side effects.
 

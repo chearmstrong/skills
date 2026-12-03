@@ -6,9 +6,9 @@ label.
 
 | Pattern | Use when | Benefits | Costs and controls | Primary sources |
 | --- | --- | --- | --- | --- |
-| Deterministic flow | The sequence and transitions are known, or consistency and auditability matter most. | Predictable, testable, and easier to audit. | Validate between steps; do not let growing branches become an accidental unbounded agent. | [Anthropic](https://www.anthropic.com/engineering/building-effective-agents), [MongoDB](https://www.mongodb.com/resources/basics/artificial-intelligence/agentic-systems) |
+| Deterministic flow | The sequence and transitions are known, or consistency and auditability matter most. | Predictable, testable, and easier to audit. | Validate between steps; do not let growing branches become an accidental unbounded agent. | [Anthropic](https://www.anthropic.com/engineering/building-effective-agents) |
 | Single-agent loop | Requests vary within one bounded domain and adaptive tool use has clear value. | Flexible without the coordination burden of multiple agents. | Give tools narrow contracts; set iteration or time limits; require approval for consequential actions. | [Anthropic](https://www.anthropic.com/engineering/building-effective-agents) |
-| Multi-agent coordination | Work, context, or specialised roles are genuinely separate and the coordination cost is justified. | Can isolate specialised domains and contexts. | Trace delegation, bound shared state, define handoffs, and justify the latency, cost, and debugging burden. | [AWS](https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-patterns/introduction.html), [MongoDB](https://www.mongodb.com/resources/basics/artificial-intelligence/agentic-systems) |
+| Multi-agent coordination | Work, context, or specialised roles are genuinely separate and the coordination cost is justified. | Can isolate specialised domains and contexts. | Trace delegation, bound shared state, define handoffs, and justify the latency, cost, and debugging burden. | [AWS](https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-patterns/introduction.html) |
 
 ## Selection Sequence
 
@@ -21,6 +21,11 @@ label.
 4. Add routing, parallelisation, orchestration, or evaluator loops only for the
    specific classification, independence, decomposition, or measurable quality
    problem they solve.
+
+Planning, coding, review, and release are responsibilities, not a required
+agent topology. A deterministic runner can invoke one coding agent and use
+existing checks or human review for the other stages. Select autonomy per
+stage; adding a reviewer model alone does not establish independent validation.
 
 For an autonomous loop, require environmental feedback from tool or code
 results, stopping conditions, and bounded iteration. [Anthropic](https://www.anthropic.com/engineering/building-effective-agents)

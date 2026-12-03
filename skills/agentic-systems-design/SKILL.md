@@ -1,6 +1,6 @@
 ---
 name: agentic-systems-design
-description: Use when designing or reviewing an LLM-based agentic system, agent workflow, autonomy model, deterministic flow, single-agent system, multi-agent system, or agent architecture. Helps select the lowest sufficient autonomy, map reasoning, orchestration, tool, state, memory, identity, approval, observability, evaluation, and cost boundaries, and produce evidence-backed designs or review findings.
+description: Use when designing or reviewing an LLM-based agentic system, agent workflow, autonomy model, single-agent or multi-agent architecture, software factory, or coding-agent delivery pipeline; also when deciding whether a deterministic flow is sufficient or assessing tool, state, trust, approval, evaluation, and cost boundaries.
 metadata:
   author: "chearmstrong"
   canonical-source: "https://github.com/chearmstrong/skills"
@@ -23,11 +23,19 @@ and verifiable. Treat autonomy as a design choice, not a maturity ladder.
 
 ## Reference Routing
 
-| Need | Read | Do not read |
-| --- | --- | --- |
-| Any pattern or autonomy decision | [pattern selection](references/pattern-selection.md) | Operational controls when no other routing row applies. |
-| State, tools, approval, release, operations, evaluation, cost, or resource-efficiency concern; model or computational approach selection | Relevant section of [operational controls](references/operational-controls.md) | Source map unless making a source-backed external claim. |
-| Source-backed external claim or source-quality assessment | [source map](references/source-map.md) | Other references when the claim does not concern their topic. |
+Load only the references relevant to the question.
+
+| When | Read |
+| --- | --- |
+| Pattern or autonomy decision | [Pattern selection](references/pattern-selection.md#selection-sequence) |
+| State, memory, or recovery | [State and memory](references/operational-controls.md#state-and-memory) |
+| Tools, identity, or execution access | [Trust and tool access](references/operational-controls.md#trust-and-tool-access) |
+| Approval, side effects, or loop limits | [Control loops and side effects](references/operational-controls.md#control-loops-and-side-effects) |
+| Release or rollout | [Lifecycle and release](references/operational-controls.md#lifecycle-and-release) |
+| Observability, evaluation, or cost | [Observability, evaluation, and cost](references/operational-controls.md#observability-evaluation-and-cost) |
+| Model or computational approach selection; resource efficiency | [Resource efficiency](references/operational-controls.md#resource-efficiency) |
+| Software factory, coding-agent harness, or automated software delivery | [Software factories](references/software-factories.md), alongside relevant sections above |
+| Source-backed external claim or source-quality assessment | [Source map](references/source-map.md) |
 
 Use the relevant focused skill when it is installed. If it is not installed
 and web access is available, optionally consult its published guidance linked
@@ -65,21 +73,23 @@ use this minimum fallback and name the limitation in the output:
   delegation, state-consistency, latency, cost, and debugging failure modes.
 - **Never** let model confidence replace deterministic validation, approval, or
   an external-action limit, because confidence is not an enforceable control.
-- **Never** promote a vendor recommendation or preprint into a universal rule,
-  because its evidence and operating assumptions may not transfer.
 
 ## Workflow
 
-1. Classify the task as a new design or an existing-system review.
-2. Map inputs, model reasoning, orchestration, tools and data, state and memory,
-   identity and authorisation, approvals and writes, observability, evaluation,
-   and cost.
+1. Classify the task as a new design or an existing-system review. Establish
+   the intended outcome, acceptance evidence, permitted actions, and material
+   constraints before selecting a pattern.
+2. Map the boundaries relevant to the question: inputs, model reasoning,
+   orchestration, tools and data, state and memory, identity and authorisation,
+   approvals and writes, observability, evaluation, and cost.
 3. Compare deterministic flow, a single-agent loop, and multi-agent
    coordination only when each is plausible. Select the lowest sufficient
    autonomy and state why alternatives are rejected or deferred.
 4. Identify control points outside the model: schema validation, trusted
    identity binding, authorisation, iteration and spend limits, approval,
-   idempotency, and rollback or handoff.
+   idempotency, and rollback or handoff. For software delivery, map stage
+   transitions, artefacts, verification, and publication authority using the
+   factory reference.
 5. For reviews, verify claims against local implementation, configuration,
    tests, traces, or approved decisions before relying on external guidance.
 6. State evidence gaps rather than inventing architecture, policy, or
@@ -88,14 +98,19 @@ use this minimum fallback and name the limitation in the output:
 
 ## Design Output
 
-Return:
+For a narrow design question, return the decision, relevant controls and
+material assumptions, and a proportionate verification step. Include only
+the factory delivery fields needed for that decision.
+
+For a system-level design, return:
 
 1. **Decision:** selected pattern, rejected alternatives, and the condition
    that would justify more autonomy.
 2. **Boundary map:** inputs, reasoning, orchestration, tools/data,
    state/memory, identity, approval, writes, observability, and evaluation.
 3. **Controls and ownership:** who enforces each control and what remains
-   deterministic.
+   deterministic; for factories, include the delivery contract described in
+   the factory reference.
 4. **Assumptions and open questions:** only items that could change the
    decision.
 5. **Validation plan:** tests, evals, review, dry run, trace checks, or rollout
