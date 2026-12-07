@@ -14,6 +14,7 @@ are unavailable, state the assumption and leave the relevant behaviour unverifie
 | Pool sizing, workers, logging and production settings | [Production practices](https://docs.litellm.ai/docs/proxy/prod) |
 | Models, credentials and Bedrock API selection | [Bedrock adapter](https://docs.litellm.ai/docs/providers/bedrock) |
 | User/team/key limits | [Budgets](https://docs.litellm.ai/docs/proxy/users) |
+| Provider prompt caching and automatic checkpoints | [Prompt caching](https://docs.litellm.ai/docs/tutorials/prompt_caching) |
 | Proxy spend reports and detailed logs | [Spend tracking](https://docs.litellm.ai/docs/proxy/cost_tracking) |
 | Virtual-key lifecycle | [Virtual keys](https://docs.litellm.ai/docs/proxy/virtual_keys) |
 | Stored credentials, salt and master-key changes | [Key rotation](https://docs.litellm.ai/docs/proxy/master_key_rotations) |

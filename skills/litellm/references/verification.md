@@ -44,6 +44,44 @@ payload and confirm required persistence exists. Neither readiness nor a
 populated `/key/info` is an enforcement test. Never claim runtime verification
 from documentation, mock tests or a successful CDK synth.
 
+## Verify a prompt-caching pilot
+
+Use the selected release's [prompt-caching guidance](https://docs.litellm.ai/docs/tutorials/prompt_caching)
+and matching source to check the actual provider route, model, client API,
+supported settings and cache eligibility. Separate provider prompt caching from
+LiteLLM response caching; their controls and measurements differ.
+
+1. **Establish the serving configuration.** Trace the setting to the process
+   handling inference, including file/env/DB precedence and reload behaviour.
+   In a split deployment, the management UI may describe its own backend's
+   settings rather than the gateway's. If direct runtime inspection is
+   unavailable, state what delivered configuration and observed behaviour
+   establish, and leave effective settings unverified where necessary.
+2. **Identify who adds cache markers.** Inspect synthetic client requests and
+   the pinned gateway's handling of existing markers and injection points.
+   A client may already add them; cache hits alone cannot attribute a benefit
+   to gateway injection. Keep client behaviour fixed in the comparison and
+   include an unmarked synthetic request when testing gateway injection itself.
+3. **Bound exposure and measurement.** Record the authorised environment,
+   configuration change, request/token/spend limits and rollback. A restricted
+   test key bounds measurement; it does not isolate a gateway-wide setting or
+   prove provider-cache isolation. Check the upstream credential/cache scope.
+4. **Compare matched off/on runs.** Hold the route, client version, task,
+   prompt prefix and cache lifetime constant. Account for minimum prefix size,
+   cold writes, warm reads, expiry and cache state carried between runs. Check
+   streaming, tool calls and task completion as well as latency and whole-session
+   cost; record retries and fallbacks. Verify configuration rollback separately
+   from provider cache expiry.
+5. **Report attributable evidence.** Correlate request IDs, configuration state,
+   cache write/read tokens and usage for each run. Treat missing usage as
+   unknown. Include cache-write charges and label pricing-based estimates,
+   dashboard totals and provider billing separately. An aggregate savings chart
+   or one cache hit does not establish incremental savings from this change.
+
+Report the tested release, route and scope, observed outcome, rollback result
+and remaining uncertainty. Recheck behaviour in each target environment before
+extending a local or dev finding to it.
+
 ## Check spend-reporting claims
 
 Before designing a spend rollup, state the required time buckets, dimensions
