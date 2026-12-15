@@ -28,19 +28,23 @@ experience.
 
 ## Response Loop
 
-- Acknowledge a new request immediately with a brief loading status.
+- Set the session to `processing` immediately to show the loading indicator.
+  Subscribe to and handle `agent_session_stopped` to stop work when requested.
 - Continue the response in the user's task thread. Do not post follow-ups as
   unrelated root messages.
 - Use short task updates for simple work. Reserve a compact plan for genuinely
   multi-step work, and keep it secondary to the final result.
 - Stream long prose when early reading is useful. Send short confirmations,
   links, and structured results as complete messages.
+- Streams are finalised after ten minutes; for longer tasks, post and update
+  messages instead. Processing sessions time out after one hour unless renewed.
 - Name external systems in plain language and make write actions more visible
   than read-only lookups.
 - Finish with a concise recap of what happened, what was skipped, and links to
   any created or changed artefacts.
-- Clear loading or working status on success and failure so the agent never
-  appears stuck.
+- Explicitly leave `processing` on success and failure: set `active` when ready
+  for the next prompt, or `suspended` when waiting for user input. Posting a
+  message does not automatically clear the Agent Sessions loading indicator.
 
 ## Context And Trust
 
