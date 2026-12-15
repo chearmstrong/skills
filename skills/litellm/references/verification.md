@@ -112,19 +112,29 @@ and behaviour must be checked against the deployed version.
 
 Record the exact image/version, edition, effective key/user/team/model limits,
 Redis coordination settings, route and environment. Current LiteLLM
-[rate-limit documentation](https://docs.litellm.ai/docs/proxy/users) describes
-RPM, TPM and `max_parallel_requests` at several identity scopes and Redis
-coordination across instances. Treat that as documented capability; check the
-selected release and measure the deployed behaviour before claiming a shared
-ceiling. Use a restricted virtual key with fresh counters, synthetic traffic
-and known retries; the master key does not exercise an unset key limit.
+[rate-limit documentation](https://docs.litellm.ai/docs/proxy/rate_limits)
+describes RPM and TPM limits at several identity scopes. It describes
+`max_parallel_requests` enforcement at key scope; some other scopes accept
+the field without enforcing it. Check the selected release and measure the
+deployed behaviour before claiming a shared ceiling. Use a restricted virtual
+key with fresh counters, synthetic traffic and known retries; the master key
+does not exercise an unset key limit.
+
+For multi-instance limits, test the Redis outage policy as well as normal
+coordination. Current docs describe a default fallback to per-worker counters
+when Redis is unreachable. From v1.105.0,
+`fail_closed_rate_limit_enforcement` can reject limited requests with `503`
+when Redis cannot verify counters. It does not affect requests without a limit,
+has no effect without Redis, and is ignored by the legacy limiter. Verify these
+boundaries in the selected release and deployment. A rate limit is not a hard
+spend ceiling.
 
 | Claim | Minimum proof | Boundary |
 | --- | --- | --- |
 | Limit is configured | Inspect the effective settings for the exact key, user, team or model and the delivered image/configuration | Configuration alone does not prove rejection |
 | Key RPM or TPM works locally | In the exact image, exceed one limit with a controlled burst; capture successes, a gateway `429` with `rate_limit_type` of `requests` or `tokens`, then recovery after reset | Proves only that key, route and local runtime; test RPM and TPM separately |
 | User or team limit is shared | Use distinct keys linked to the same user or team and show their combined traffic reaches that identity's limit | One key reaching its own limit proves nothing about the shared scope |
-| Concurrency is enforced | Hold the allowed number of requests in flight, then check the next request's rejection and subsequent recovery | Repeat through separate replicas before claiming a cluster-wide ceiling |
+| Key concurrency is enforced | Hold the allowed number of requests in flight, then check the next request's rejection and subsequent recovery | Repeat through separate replicas before claiming a cluster-wide ceiling |
 | Limit is shared across replicas | Send requests deliberately through each instance using the same restricted identity and Redis; observe the combined limit, reset and measured overshoot | Test the Redis-unavailable policy separately; one proxy's result is insufficient |
 | Limit works in an environment | Repeat the relevant restricted-key test through that environment's public route and correlate edge and gateway evidence | Local proof does not establish dev or production behaviour |
 
