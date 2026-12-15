@@ -45,6 +45,7 @@ NEVER:
 ## Event Source Mappings
 
 - Batch size, batching window, maximum concurrency, and retry settings match downstream capacity.
+- For SQS provisioned polling, review poller bounds and downstream capacity. This is distinct from function provisioned concurrency and cannot be combined with the event source's maximum concurrency setting. See [SQS scaling](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html).
 - For SQS, check AWS guidance: visibility timeout of at least six times the function timeout, plus the batching window when configured. Lambda validates that the function timeout does not exceed visibility timeout when creating or updating a mapping, but not when changing the function timeout. Before increasing the function timeout, check every SQS mapping and increase queue visibility timeouts first where needed. See [SQS configuration](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html).
 - SQS handlers use partial batch responses when appropriate to avoid reprocessing successful messages.
 - Stream and Kafka handlers account for ordering, shard or partition blocking, poison records, and iterator age.

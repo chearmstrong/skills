@@ -46,7 +46,9 @@ Use for:
 
 ## Global Tables
 
-- [Global table consistency modes and transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html)
+- [Global table consistency modes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html)
+- [MREC replication and transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/global-tables-mrec.html)
+- [MRSC replication and feature support](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/global-tables-mrsc.html)
 
 ## Writes And Conditions
 

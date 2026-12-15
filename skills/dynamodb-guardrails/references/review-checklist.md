@@ -42,6 +42,8 @@ Red flags:
 
 - Base table PK/SK names and semantics are preserved unless an explicit migration is in scope.
 - GSI and LSI usage matches the intended access pattern.
+- GSI reads are eventually consistent; check whether callers need read-after-write consistency.
+- For multi-attribute GSI keys, check all partition key conditions and ordered sort key conditions against the current service and SDK support.
 - Code does not assume uniqueness or ordering unless the key schema enforces it.
 - Items read through a GSI include base table PK/SK when downstream code updates or deletes the item.
 - `ProjectionExpression` does not omit attributes needed for later mutation, authorisation, or pagination.
