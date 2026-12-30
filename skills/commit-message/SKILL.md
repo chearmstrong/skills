@@ -57,10 +57,11 @@ Expected tools: shell access to `git` where available.
   - Multiple related changes are grouped together
   - Follow the applicable body line limit below; explain the _why_ and key changes.
 - **breaking** (if applicable): add `!` after type or `BREAKING CHANGE:` footer with exact migration notes.
-- **issues/refs**: add `Closes #123`, `Refs ISSUE-456` if:
+- **issues/refs**: use a neutral reference such as `Refs #123` or `Refs ISSUE-456` when relevant context is:
   - Present in diff hunks (e.g., "Fixes #123" in code comments)
   - Branch name contains issue reference (e.g., `ISSUE-108-feature-name`)
   - Explicitly mentioned in commit context
+  - Use a closing keyword such as `Closes #123` only when issue completion and intended closure are established or explicitly requested.
 
 ## Line Length Requirements
 
